@@ -1,0 +1,6 @@
+{
+  "name": "shapeflow",
+  "version": "0.1.0",
+  "description": "코드보다 의도의 형태를 먼저 잡는 Shape · Build · Close 작업 방법론",
+  "author": { "name": "SSen" }
+}

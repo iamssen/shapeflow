@@ -1,0 +1,6 @@
+{
+  "name": "shapeflow",
+  "owner": { "name": "SSen" },
+  "description": "shapeflow 작업 방법론 plugin",
+  "plugins": [{ "name": "shapeflow", "source": "./" }]
+}
