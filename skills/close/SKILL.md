@@ -11,6 +11,8 @@ argument-hint: [shape-id]
 
 이 Skill의 호출은 사용자가 확인을 마치고 main 반영을 요청했다는 뜻이다.
 
+여러 저장소에 걸친 작업이면 이 Skill은 주도 저장소의 Close만 다룬다. 동반 저장소의 반영은 Close가 이끌지 않는다. 동반 저장소는 `/shapeflow:build`의 "여러 저장소에 걸친 작업"에 적힌 같은 형식으로, 사용자가 요청할 때 따로 반영한다. 반영 순서에 따라 동반 저장소가 아직 반영되지 않았어도 Close할 수 있다.
+
 ## 1. 대상 확인
 
 - 인자가 없으면 현재 브랜치 `build/{id}`에서 id를 정한다.
@@ -21,9 +23,10 @@ argument-hint: [shape-id]
 - 코드로 알 수 없는 제약과 데이터 의미 등이 해당 SPEC.md에 반영됐는지 점검한다.
 - 사람이 꼭 알아야 할 사용법이나 실행 방법이 바뀌었으면 README에 반영한다.
 - 구현하면서 의뢰서와 달라진 점이나 직접 내린 주요 결정이 있으면 의뢰서 끝에 짧게 덧붙인다.
+- 동반 저장소가 있으면 저장소별로 반영됐는지, 아직 남았는지를 의뢰서의 진행 기록에 적는다.
 - 프로젝트의 CLAUDE.md나 AGENTS.md에 종결·병합 때 할 일이 적혀 있으면 따른다.
 - 프로젝트에 검증 명령이 있으면 실행하고 결과를 확인한다.
-- `git mv shape/{id} shape/closed/{yyyy-MM-dd}-{id}`로 옮긴다. 날짜는 오늘(종결일)이다.
+- `shape/closed/`가 없으면 만든 뒤, `git mv shape/{id} shape/closed/{yyyy-MM-dd}-{id}`로 옮긴다. 날짜는 오늘(종결일)이다.
 - 정리한 내용을 커밋한다.
 
 ## 3. main으로 squash merge
@@ -37,3 +40,4 @@ argument-hint: [shape-id]
 - `build/{id}` 브랜치를 지울지 묻는다. squash merge한 브랜치라 `git branch -D`가 필요하다.
 - push는 하지 않는다. 사용자가 요청할 때만 한다. 프로젝트에 따라 push가 곧 배포일 수 있다.
 - main에 남은 커밋과 옮겨진 `shape/closed/` 경로를 보고한다.
+- 아직 반영하지 않은 동반 저장소가 있으면 함께 알린다.
