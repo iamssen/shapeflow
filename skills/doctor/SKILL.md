@@ -11,7 +11,7 @@ disable-model-invocation: true
 ## 방법론 요약
 
 - **Shape (구상):** main의 `shape/{id}/`에서 사람과 AI가 의도를 구체화한다. 의뢰서는 `shape/{id}/README.md`이고, Claude Design 산출물 같은 첨부물을 같은 디렉토리에 둔다. 형식은 정하지 않는다. 여러 개를 동시에 진행해도 된다.
-- **Build (구현):** `/shapeflow:build {id}`로 Shape를 main에 커밋하고 `build/{id}` 브랜치에서 구현한다. 구현과 확인은 한 단계로 본다.
+- **Build (구현):** `/shapeflow:build {id}`로 `build/{id}` 브랜치에서 구현한다. 그 작업의 Shape(`shape/{id}/`)가 아직 커밋되지 않았으면 main이 아니라 이 브랜치에서 커밋한다. 구현과 확인은 한 단계로 본다.
 - **Close (종결):** `/shapeflow:close`로 `shape/{id}/`를 `shape/closed/{yyyy-MM-dd}-{id}/`로 옮기고 main으로 squash merge한다. 날짜는 종결일이다.
 - **여러 저장소에 걸친 작업:** 주도 저장소가 의뢰서를 갖고 `/shapeflow:build`로 진행한다. 동반 저장소는 같은 id로 `build/{id}` 브랜치를 만들고, 그 브랜치의 `shape/{id}/README.md`에 주도 저장소와 id, 이 저장소에서 바꾸는 범위만 적는다. 반영할 때 같은 형식으로 `shape/closed/{yyyy-MM-dd}-{id}/`로 옮기고 main으로 squash merge한다.
 
@@ -66,7 +66,7 @@ shapeflow가 Skill 밖에서도 유지되도록 프로젝트의 CLAUDE.md에 아
 ## 3. 작업 상태 점검
 
 - 종결됐는데 남아 있는 `build/*` 브랜치. main에 `shape/closed/*-{id}`가 있으면 종결된 것이다. 동반 저장소에서 반영을 마친 `build/{id}`도 같은 기준으로 본다.
-- 대응하는 `shape/{id}/` 없이 있는 `build/{id}` 브랜치. 동반 저장소의 Shape는 main에 없고 브랜치에만 있으므로 `build/{id}` 브랜치 안을 함께 본다.
+- 대응하는 `shape/{id}/` 없이 있는 `build/{id}` 브랜치. Shape는 대개 main에 없고 `build/{id}` 브랜치에서 커밋되므로 브랜치 안을 함께 본다. 동반 저장소도 같다.
 - 의뢰서(`README.md`)가 없거나 비어 있는 `shape/{id}/`
 - 다른 저장소와 id를 가리키는 `shape/{id}/README.md`는 동반 저장소의 Shape로 보고 정상으로 둔다. 주도 의뢰서를 찾아 내용을 점검하지는 않는다.
 - 이전 버전 규칙으로 만든 브랜치나 디렉토리. 예를 들면 `shape/*` 브랜치, 날짜로 시작하는 진행 중 Shape다.

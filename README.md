@@ -8,7 +8,7 @@
 | 단계 | 주체 | 하는 일 | 명령 |
 |---|---|---|---|
 | **Shape** (구상) | 사람 + AI | main의 `shape/{id}/`에서 채팅, Claude Design, 프로토타입처럼 실제 구현보다 가벼운 변경으로 의도를 구체화합니다. 의뢰서(`README.md`)와 첨부물을 남깁니다. 여러 개를 동시에 진행해도 됩니다 | 없음 |
-| **Build** (구현) | Agent (사람이 확인하며 오감) | Shape를 main에 커밋하고 `build/{id}` 브랜치에서 구현합니다. 구현과 확인은 한 단계로 봅니다 | `/shapeflow:build {id}` |
+| **Build** (구현) | Agent (사람이 확인하며 오감) | `build/{id}` 브랜치에서 구현합니다. 그 작업의 Shape(`shape/{id}/`)가 아직 커밋되지 않았으면 main이 아니라 이 브랜치에서 커밋합니다. 구현과 확인은 한 단계로 봅니다 | `/shapeflow:build {id}` |
 | **Close** (종결) | Agent (사람이 요청) | `shape/{id}/`를 `shape/closed/{yyyy-MM-dd}-{id}/`로 옮기고, 기록을 정리한 뒤 main으로 squash merge합니다 | `/shapeflow:close` |
 
 프로젝트 구조가 방법론에 맞는지는 `/shapeflow:doctor`로 언제든 점검합니다.
@@ -45,4 +45,14 @@ claude plugin marketplace add ~/Workspace/shapeflow
 claude plugin install shapeflow@shapeflow
 ```
 
-marketplace를 폴더로 등록했으므로 이 폴더를 고친 뒤 세션에서 `/reload-plugins`를 실행하면 반영됩니다.
+설치한 plugin은 version별로 복사해 두고 쓰므로, 이 폴더를 고친 뒤에는 `.claude-plugin/plugin.json`의 `version`을 올리고 업데이트해야 반영됩니다.
+
+```bash
+claude plugin marketplace update shapeflow
+```
+
+```bash
+claude plugin update shapeflow@shapeflow
+```
+
+업데이트한 뒤 세션에서 `/reload-plugins`를 실행하거나 세션을 다시 시작합니다.

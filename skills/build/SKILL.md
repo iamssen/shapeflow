@@ -1,6 +1,6 @@
 ---
 name: build
-description: shape/{id}의 구상이 구현하기에 충분한지 확인하고 보완한 뒤, main에 커밋하고 build/{id} 브랜치에서 구현을 시작하거나 이어간다.
+description: shape/{id}의 구상이 구현하기에 충분한지 확인하고 보완한 뒤, build/{id} 브랜치에서 구현을 시작하거나 이어간다.
 disable-model-invocation: true
 argument-hint: <shape-id 또는 shape 디렉토리 경로>
 ---
@@ -27,12 +27,13 @@ argument-hint: <shape-id 또는 shape 디렉토리 경로>
 
 애매한 점이 있으면 질문을 모아서 묻는다. 답을 받아 의뢰서에 반영하고, 충분해질 때까지 반복한다. 의뢰서의 형식을 강요하지 않는다.
 
-## 3. 커밋과 브랜치
+## 3. 브랜치와 커밋
 
 1. 현재 브랜치가 main인지 확인한다.
-2. Shape가 충분해졌다고 알리고 main에 커밋할지 묻는다.
-3. 동의하면 `shape/{id}/`만 커밋한다. 아직 커밋하지 않은 다른 Shape나 변경은 포함하지 않는다.
-4. `build/{id}` 브랜치를 만들고 전환한다.
+2. Shape가 충분해졌다고 알리고 구현을 시작할지 묻는다.
+3. 동의하면 main에 커밋하지 않고 `build/{id}` 브랜치를 만들어 전환한다.
+4. 이 작업의 Shape인 `shape/{id}/`에 커밋하지 않은 변경이 있을 때만 `build/{id}`에서 `shape/{id}/`를 커밋한다. 이미 커밋되어 있으면 커밋하지 않는다.
+5. 커밋하지 않은 다른 Shape나 변경은 커밋하지 않고 working tree에 그대로 둔다.
 
 ## 4. 구현
 
@@ -69,7 +70,7 @@ argument-hint: <shape-id 또는 shape 디렉토리 경로>
 
 1. 저장소 상태를 확인한다. 커밋하지 않은 변경이 있어 브랜치 생성이나 전환에 문제가 되면, 손대지 않고 사용자에게 먼저 정리해 달라고 요청한다.
 2. main에서 `build/{id}` 브랜치를 만든다. 새 저장소처럼 main이 없으면 `build/{id}`에서 시작한다.
-3. 그 브랜치에 `shape/{id}/README.md`를 만든다. main에 먼저 커밋하지 않는다. 내용은 다음만 적는다.
+3. 그 브랜치에 `shape/{id}/README.md`를 만들어 커밋한다. 내용은 다음만 적는다.
    - 주도 저장소와 shape id. 주도 의뢰서는 진행 중이면 `shape/{id}/`, 반영되면 `shape/closed/*-{id}/`에 있으므로 경로가 아니라 저장소와 id로 가리킨다.
    - 이 저장소에서 바꾸는 범위
 
