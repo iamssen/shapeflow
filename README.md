@@ -56,14 +56,4 @@ claude plugin marketplace add ~/Workspace/shapeflow
 claude plugin install shapeflow@shapeflow
 ```
 
-설치한 plugin은 version별로 복사해 두고 쓰므로, 이 폴더를 고친 뒤에는 `.claude-plugin/plugin.json`의 `version`을 올리고 업데이트해야 반영됩니다.
-
-```bash
-claude plugin marketplace update shapeflow
-```
-
-```bash
-claude plugin update shapeflow@shapeflow
-```
-
-업데이트한 뒤 세션에서 `/reload-plugins`를 실행하거나 세션을 다시 시작합니다.
+로컬 폴더를 marketplace로 등록했으므로 Claude Code는 이 폴더의 파일을 직접 읽습니다. 고친 뒤 따로 업데이트할 필요가 없습니다. 이미 열려 있는 세션에서는 세션마다 `/reload-plugins`를 실행하거나 세션을 다시 시작해야 새 내용을 씁니다.
