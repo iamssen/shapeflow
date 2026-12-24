@@ -7,11 +7,18 @@
 
 | 단계 | 주체 | 하는 일 | 명령 |
 |---|---|---|---|
-| **Shape** (구상) | 사람 + AI | main의 `shape/{id}/`에서 채팅, Claude Design, 프로토타입처럼 실제 구현보다 가벼운 변경으로 의도를 구체화합니다. 의뢰서(`README.md`)와 첨부물을 남깁니다. 여러 개를 동시에 진행해도 됩니다 | 없음 |
+| **Shape** (구상) | 사람 + AI | main의 `shape/{id}/`에서 채팅, Claude Design, 프로토타입처럼 실제 구현보다 가벼운 변경으로 의도를 구체화합니다. 의뢰서(`README.md`)와 첨부물을 남깁니다. 여러 개를 동시에 진행해도 됩니다 | 없음 (커지면 `/shapeflow:design {id}`) |
 | **Build** (구현) | Agent (사람이 확인하며 오감) | `build/{id}` 브랜치에서 의뢰서가 가리키는 결과물(코드, 디자인, 문서 등)을 고칩니다. 그 작업의 Shape(`shape/{id}/`)가 아직 커밋되지 않았으면 main이 아니라 이 브랜치에서 커밋합니다. 구현과 확인은 한 단계로 봅니다 | `/shapeflow:build {id}` |
 | **Close** (종결) | Agent (사람이 요청) | `shape/{id}/`를 `shape/closed/{yyyy-MM-dd}-{id}/`로 옮기고, 기록을 정리한 뒤 main으로 squash merge합니다 | `/shapeflow:close` |
 
 프로젝트 구조가 방법론에 맞는지는 `/shapeflow:doctor`로 언제든 점검합니다.
+
+## 큰 Shape
+
+Shape는 기본적으로 main에서 커밋하지 않고 진행합니다. 의뢰서가 여러 번 바뀌거나 디자인 시안이 쌓일 만큼 커지면 `/shapeflow:design {id}`로 `design/{id}` 브랜치에 옮겨 자유롭게 커밋합니다. 별도 단계가 아니라 Shape를 브랜치에서 진행하는 방식이므로, 여기서는 `shape/{id}/`만 고칩니다.
+
+- **바로 구현할 때:** 같은 브랜치에서 `/shapeflow:build {id}`를 실행합니다. 브랜치 이름이 `build/{id}`로 바뀌고, 디자인 커밋까지 Close에서 하나로 합쳐집니다.
+- **구현을 미룰 때:** 같은 브랜치에서 `/shapeflow:close`를 실행합니다. `shape/{id}/`를 `shape/closed/`로 옮기지 않고 main으로 squash merge합니다. 나중에 main에서 `/shapeflow:build {id}`로 구현합니다.
 
 ## 여러 저장소에 걸친 작업
 

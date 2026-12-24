@@ -10,10 +10,10 @@ disable-model-invocation: true
 
 ## 방법론 요약
 
-- **구조:** shapeflow가 정하는 것은 `shape/`와 `build/{id}` 브랜치 형식뿐이다. 결과물(코드, 디자인, 문서 등)이 어디에 있는지는 프로젝트 구조와 의뢰서가 정한다. SPEC.md는 강제하지 않는다.
-- **Shape (구상):** main의 `shape/{id}/`에서 사람과 AI가 의도를 구체화한다. 의뢰서는 `shape/{id}/README.md`이고, Claude Design 산출물 같은 첨부물을 같은 디렉토리에 둔다. 형식은 정하지 않는다. 여러 개를 동시에 진행해도 된다.
-- **Build (구현):** `/shapeflow:build {id}`로 `build/{id}` 브랜치에서 구현한다. 그 작업의 Shape(`shape/{id}/`)가 아직 커밋되지 않았으면 main이 아니라 이 브랜치에서 커밋한다. 구현과 확인은 한 단계로 본다.
-- **Close (종결):** `/shapeflow:close`로 `shape/{id}/`를 `shape/closed/{yyyy-MM-dd}-{id}/`로 옮기고 main으로 squash merge한다. 날짜는 종결일이다.
+- **구조:** shapeflow가 정하는 것은 `shape/`와 `design/{id}`·`build/{id}` 브랜치 형식뿐이다. 결과물(코드, 디자인, 문서 등)이 어디에 있는지는 프로젝트 구조와 의뢰서가 정한다. SPEC.md는 강제하지 않는다.
+- **Shape (구상):** main의 `shape/{id}/`에서 사람과 AI가 의도를 구체화한다. 의뢰서는 `shape/{id}/README.md`이고, Claude Design 산출물 같은 첨부물을 같은 디렉토리에 둔다. 형식은 정하지 않는다. 여러 개를 동시에 진행해도 된다. 커지면 `/shapeflow:design {id}`로 `design/{id}` 브랜치에서 커밋하며 진행한다. 이 브랜치에서는 `shape/{id}/`만 고친다.
+- **Build (구현):** `/shapeflow:build {id}`로 `build/{id}` 브랜치에서 구현한다. 그 작업의 Shape(`shape/{id}/`)가 아직 커밋되지 않았으면 main이 아니라 이 브랜치에서 커밋한다. `design/{id}`에서 시작하면 그 브랜치의 이름을 `build/{id}`로 바꿔 이어간다. 구현과 확인은 한 단계로 본다.
+- **Close (종결):** `/shapeflow:close`로 `shape/{id}/`를 `shape/closed/{yyyy-MM-dd}-{id}/`로 옮기고 main으로 squash merge한다. 날짜는 종결일이다. `design/{id}`에서 실행하면 구현을 미루는 것이므로, `shape/{id}/`를 옮기지 않고 main으로 squash merge한다. 그래서 진행 중인 `shape/{id}/`가 main에 커밋되어 있을 수 있다.
 - **여러 저장소에 걸친 작업:** 주도 저장소가 의뢰서를 갖고 `/shapeflow:build`로 진행한다. 동반 저장소는 같은 id로 `build/{id}` 브랜치를 만들고, 그 브랜치의 `shape/{id}/README.md`에 주도 저장소와 id, 이 저장소에서 바꾸는 범위만 적는다. 반영할 때 같은 형식으로 `shape/closed/{yyyy-MM-dd}-{id}/`로 옮기고 main으로 squash merge한다.
 
 이 Skill의 설명이 shapeflow의 현재 기준이다. 프로젝트 문서가 shapeflow를 다르게 설명하면 이전 버전으로 본다. 예를 들어 Check 단계, `shape/*` 브랜치, 시작일이 붙은 Shape 디렉토리, `code/`나 SPEC.md를 필수 구조로 설명하는 것 같은 것이다. 다만 프로젝트가 실제로 `code/`나 SPEC.md를 쓰는 것은 이전 버전이 아니다.
@@ -53,7 +53,7 @@ shapeflow가 Skill 밖에서도 유지되도록 프로젝트의 CLAUDE.md에 아
 - 이 프로젝트는 shapeflow(Shape → Build → Close)를 따른다.
 - main에서 변경을 요청받았을 때, 그것이 버그 수정 같은 작은 변경이 아니라 무엇을 만들지 정해야 하는 작업이면 바로 구현하지 않는다. Shape로 정리하고 `/shapeflow:build`를 쓰도록 권한다. 사용자가 그대로 진행하라고 하면 따른다.
 - `shape/{id}/`는 진행 중인 구상이고, `shape/closed/`는 요청할 때만 읽는다.
-- `build/{id}` 브랜치에서는 `shape/{id}/README.md`가 의뢰서다.
+- `design/{id}`와 `build/{id}` 브랜치에서는 `shape/{id}/README.md`가 의뢰서다. `design/{id}`에서는 `shape/{id}/`만 고친다.
 - SPEC은 `shape/`를 근거로 삼지 않는다.
 ```
 

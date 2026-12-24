@@ -31,9 +31,11 @@ argument-hint: <shape-id 또는 shape 디렉토리 경로>
 
 ## 3. 브랜치와 커밋
 
-1. 현재 브랜치가 main인지 확인한다.
+1. 현재 브랜치가 main인지 `design/{id}`인지 확인한다.
 2. Shape가 충분해졌다고 알리고 구현을 시작할지 묻는다.
-3. 동의하면 main에 커밋하지 않고 `build/{id}` 브랜치를 만들어 전환한다.
+3. 동의하면 시작한 브랜치에 따라 `build/{id}`를 준비한다.
+   - **main:** main에 커밋하지 않고 `build/{id}` 브랜치를 만들어 전환한다.
+   - **`design/{id}`:** 새 브랜치를 만들지 않고 `git branch -m design/{id} build/{id}`로 이름을 바꾼다. 디자인 커밋이 그대로 이어진다.
 4. 이 작업의 Shape인 `shape/{id}/`에 커밋하지 않은 변경이 있을 때만 `build/{id}`에서 `shape/{id}/`를 커밋한다. 이미 커밋되어 있으면 커밋하지 않는다.
 5. 커밋하지 않은 다른 Shape나 변경은 커밋하지 않고 working tree에 그대로 둔다.
 
